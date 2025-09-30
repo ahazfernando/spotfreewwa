@@ -1,0 +1,109 @@
+// src/components/ServicesLayoutB.tsx
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import Image from "next/image";
+import { Building2, Factory, Sparkles, Home, ArrowRight } from "lucide-react";
+
+const services = [
+  {
+    title: "Commercial Cleaning",
+    description: "Professional cleaning for offices, retail stores, restaurants, and schools.",
+    icon: <Building2 className="h-8 w-8 text-gray-500 transition-colors group-hover:text-[#053149]" />,
+    imageUrl: "/elevatorcleaning.jpg",
+  },
+  {
+    title: "Industrial Cleaning",
+    description: "Specialized services for factories, warehouses, construction sites, and high-pressure cleaning needs.",
+    icon: <Factory className="h-8 w-8 text-gray-500 transition-colors group-hover:text-[#053149]" />,
+    imageUrl: "/cleanfactory.jpg",
+  },
+  {
+    title: "Specialized Cleaning",
+    description: "Expert cleaning services for gyms, hotels, event venues, and carpet steam cleaning.",
+    icon: <Sparkles className="h-8 w-8 text-gray-500 transition-colors group-hover:text-[#053149]" />,
+    imageUrl: "/gymcleaning.jpg",
+  },
+  {
+    title: "Residential Cleaning",
+    description: "We handle regular home cleaning, end-of-lease, and deep spring cleaning.",
+    icon: <Home className="h-8 w-8 text-gray-500 transition-colors group-hover:text-[#053149]" />,
+    imageUrl: "/homecleaning.jpg",
+  },
+];
+
+const ServicesLayoutB = () => {
+  const [activeService, setActiveService] = useState(services[0]);
+
+  return (
+    <section className="w-full bg-white py-24 sm:py-32">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Section Header */}
+          <div className="flex items-center justify-between">
+            {/* Left side: heading + paragraph */}
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-bold tracking-tight text-[#053149] sm:text-5xl">
+                Our Work & Services
+              </h2>
+              <p className="mt-4 text-lg text-gray-500">
+                We offer a comprehensive range of professional cleaning services designed to meet the unique needs of our clients across various industries. 
+              </p>
+            </div>
+
+            {/* Right side: button */}
+            <div className="ml-8">
+              <Link href="/services">
+                <Button 
+                  size="lg"
+                  className="bg-[#053149] hover:bg-[#0a4d6e] text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  View All Services
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Grid */}
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-2 w-80/100 mx-auto">
+          {/* List of Services */}
+          <div className="flex flex-col">
+            {services.map((service) => (
+              <div
+                key={service.title}
+                className="group flex cursor-pointer items-start gap-6 my-1.5 rounded-lg border border-gray-200 p-6 transition-colors hover:bg-white"
+                onMouseEnter={() => setActiveService(service)}
+              >
+                {service.icon}
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-gray-900">{service.title}</h3>
+                  <p className="mt-1 text-gray-600">{service.description}</p>
+                </div>
+                <ArrowRight className="h-6 w-6 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
+              </div>
+            ))}
+          </div>
+
+          {/* Image Preview Pane */}
+          <div className="relative h-80 w-full lg:h-full">
+            {services.map((service) => (
+              <Image
+                key={service.title}
+                src={service.imageUrl}
+                alt={service.title}
+                fill
+                className={`rounded-2xl object-cover shadow-lg transition-opacity duration-500 ${
+                  activeService.title === service.title ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+    </section>
+  );
+};
+
+export default ServicesLayoutB;

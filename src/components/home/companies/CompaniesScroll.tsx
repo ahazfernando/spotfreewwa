@@ -1,0 +1,66 @@
+import React from "react";
+import Image from "next";
+const CompaniesScroll = () => {
+  const logos = [
+    { id: 1, src: "/companies/aldi.png", alt: "Company A" },
+    { id: 2, src: "/companies/anytimefitness.webp", alt: "Company B" },
+    { id: 3, src: "/companies/Bombardier.png", alt: "Company C" },
+    { id: 4, src: "/companies/Honda.svg", alt: "Company D" },
+    { id: 5, src: "/companies/IGA", alt: "Company E" },
+    { id: 6, src: "/companies/JBHIFI-1.jpg", alt: "Company F" },
+    { id: 7, src: "/companies/koollkidz.png", alt: "Company G" },
+    { id: 8, src: "/companies/Spotlight.png", alt: "Company H" },
+  ];
+
+  return (
+    <>
+      <style>
+        {`
+          @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .animate-scroll {
+            animation: scroll 40s linear infinite;
+          }
+          .group:hover .animate-scroll {
+            animation-play-state: paused;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .animate-scroll {
+              animation: none;
+            }
+          }
+        `}
+      </style>
+
+      <section className="bg-white py-8 sm:py-12">
+        <div className="w-full max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-center mb-8">
+            Our Clients
+          </p>
+
+          <div className="group relative w-full [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+            <div className="flex w-max items-center animate-scroll">
+              {[...logos, ...logos].map((logo, index) => (
+                <div
+                  key={`${logo.id}-${index}`}
+                  className="flex-shrink-0 w-48 h-30 flex items-center justify-center mx-8"
+                  aria-hidden={index >= logos.length}
+                >
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    className="max-h-30 object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default CompaniesScroll;
