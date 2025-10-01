@@ -72,7 +72,7 @@ const ContactForm = () => {
   }
 
   return (
-    <section className="bg-gradient-to-b from-slate-50 to-[#85d5de]/30 py-8 sm:pt-16">
+    <section className="bg-gradient-to-b from-blue-50/90 to-[#85d5de]/30 py-8 sm:pt-16">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-2xl bg-white shadow-lg md:grid md:grid-cols-2">
           {/* Left Side: Contact Info */}
