@@ -1,3 +1,4 @@
+import CompaniesScroll from '@/components/home/companies/CompaniesScroll'
 import ServicesLayoutA from '@/components/home/services/ServicesA'
 import CTA from '@/components/services/cta/CTA'
 import CTALayoutA from '@/components/services/cta/CTALayoutA'
@@ -16,9 +17,11 @@ import React from 'react'
 export default function page() {
   return (
     <main>
+        <Hero/>
+        <ServicesMain/>
         <CTA/>
-        <CTALayoutA/>
-        <CTALayoutB/>
+        <CompaniesScroll/>
+        <Gallery/>
     </main>
   )
 }

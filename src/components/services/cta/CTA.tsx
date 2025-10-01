@@ -4,21 +4,24 @@ import Image from "next/image";
 
 const CTA = () => {
   return (
-    <section className="bg-gradient-to-b from-blue-200/70 to-amber-600/20 py-10 sm:py-16">
-      <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <section className="bg-white py-10 sm:py-16">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-2xl shadow-lg">
-          <Image
-            src="/decksky.jpg"
-            alt="Deck looking out onto a beautiful sky"
-            fill
-            className="object-cover object-bottom"
-            sizes="(max-width: 1024px) 100vw, 1024px"
-          />
-          <div className="absolute inset-0 bg-black/70" />
+          <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="absolute inset-0 w-full h-full object-cover"
+              >
+                <source src="/video.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+          <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 flex flex-col items-center justify-between gap-8 p-8 sm:flex-row sm:p-12">
             <div className="text-center sm:text-left">
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Ready to get started?
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Have a Job for Us?
               </h2>
               <p className="mt-2 text-lg text-gray-200">
                 Call us or send an inquiry

@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Award, Wrench, Leaf, ShieldCheck, ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
 // Array of reasons, with icons
 const reasons = [
@@ -30,7 +31,7 @@ const reasons = [
 
 const WhyChooseUsA = () => {
   return (
-    <section className="relative overflow-hidden py-16 sm:py-32">
+    <section className="relative overflow-hidden mb-8 sm:py-32 rounded-2xl max-w-[90%] mx-auto">
       {/* Background Image and Overlay */}
       <Image
         src="/vacume.jpg"
@@ -39,7 +40,7 @@ const WhyChooseUsA = () => {
         sizes="100vw"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-white/95"></div>
+      <div className="absolute inset-0 bg-white/45 "></div>
 
       {/* Content */}
       <div className="relative z-10 px-2 sm:px-6 lg:px-8">
@@ -49,27 +50,29 @@ const WhyChooseUsA = () => {
             {/* Left Section - Text Content */}
             <div className="col-span-12 lg:col-span-5 space-y-8">
               {/* Header */}
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-gray-600 uppercase tracking-wider">
-                  Our Specialization
-                </span>
-              </div>
+              
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-[#053149] rounded-full"></div>
+              <span className="text-sm font-medium text-gray-700 uppercase tracking-wider">
+                our specializations
+              </span>
+            </div>
 
               {/* Main Title */}
-              <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                Why Choose us among the others?
+              <h2 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                Why Choose Us Among The Others?
               </h2>
 
               {/* Description */}
-              <p className="text-lg text-gray-600 leading-relaxed">
-                Our controller is just as good for modern gaming in front of a TV screen as it is for exploring open worlds in VR.
+              <p className="text-lg text-gray-700 leading-relaxed">
+                Our trusted, highly trained team uses advanced, eco-friendly methods to deliver tailored, high-quality cleaning solutions that meet the highest safety standards.
               </p>
 
               {/* CTA Button */}
-              <button className="bg-[#053149] hover:[#053149] text-white px-8 py-3 rounded-lg font-medium transition-colors flex items-center gap-2">
+              <Button className="rounded-full px-8 py-6 text-lg bg-[#053149]/90 border border-white/50 hover:bg-[#053149]">
                 Explore now
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </Button>
             </div>
 
             {/* Right Section - 2x2 Feature Cards */}
@@ -83,12 +86,12 @@ const WhyChooseUsA = () => {
                     <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#053149]/10 mb-3">
                       {reason.icon}
                     </div>
-                    <CardTitle className="text-lg font-semibold text-gray-900">
+                    <CardTitle className="text-2xl font-semibold text-gray-900">
                       {reason.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="text-gray-600 text-sm leading-relaxed">
+                    <p className="text-gray-600 text-lg leading-relaxed">
                       {reason.description}
                     </p>
                   </CardContent>

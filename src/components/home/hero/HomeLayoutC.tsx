@@ -17,7 +17,7 @@ const HeroLayoutC = () => {
   ];
 
   return (
-    <section className="w-full bg-white text-gray-800 py-16 md:py-24 lg:py-16">
+    <section className="w-full bg-gradient-to-b to-amber-50/90 from-white text-gray-800 py-16 md:py-24 lg:py-16">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
           

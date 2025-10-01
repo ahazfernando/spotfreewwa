@@ -1,10 +1,20 @@
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import AboutUs from "./AboutUs";
+import { Button } from "@/components/ui/button";
 
 const AboutUsGrid = () => {
+  const socialLinks = [
+    { href: 'https://facebook.com', icon: <Facebook className="h-4 w-4" />, name: 'Facebook' },
+    { href: 'https://twitter.com', icon: <Twitter className="h-4 w-4" />, name: 'Twitter' },
+    { href: 'https://instagram.com', icon: <Instagram className="h-4 w-4" />, name: 'Instagram' },
+    { href: 'https://linkedin.com', icon: <Linkedin className="h-4 w-4" />, name: 'LinkedIn' },
+  ];
+
   return (
-    <section className="w-full bg-white dark:bg-gray-950 py-24 sm:py-8">
+    <section className="w-full bg-gradient-to-b from-amber-50/90 to-white dark:bg-gray-950 py-24 sm:py-8">
       <div className="container mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-12 gap-8 items-center">
           
@@ -14,48 +24,47 @@ const AboutUsGrid = () => {
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-[#053149] rounded-full"></div>
               <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">
-                OUR WORK
+                About us
               </span>
             </div>
 
             {/* Main Title */}
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-            Who We Are and what we stand for
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
+            Who Are We?
             </h2>
 
             {/* Description */}
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-lg text-gray-600 mr-10">
             Spotfree Property Services is a Melbourne-based commercial cleaning company with over eight years of proven experience. Built on referrals and long-term client trust, we’re dedicated to delivering spotless results every time.
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-[#053149] hover:bg-[#053149] text-white px-8 py-3 rounded-full font-medium transition-colors">
+              <Button className="rounded-full px-8 py-6 text-lg bg-[#053149]/90 border border-white/50 hover:bg-[#053149]">
                 Get in touch
-              </button>
-              <button className="bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 px-8 py-3 rounded-full font-medium transition-colors">
-                Learn more
-              </button>
+              </Button>
             </div>
 
             {/* Social Media */}
-            <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-500">Follow us on</span>
-              <div className="flex gap-4">
-                <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center text-white text-sm font-bold">
-                  f
-                </div>
-                <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center text-white text-sm font-bold">
-                  X
-                </div>
-                <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center text-white text-sm font-bold">
-                  @
-                </div>
-                <div className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center text-white text-sm font-bold">
-                  in
-                </div>
-              </div>
-            </div>
+            <div className="bg-white py-8 flex justify-left">
+                    <div className="flex items-center gap-4">
+                      <span className="text-md text-gray-500">Follow us on</span>
+                      <div className="flex gap-3">
+                        {socialLinks.map((social) => (
+                          <a
+                            key={social.name}
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Follow us on ${social.name}`}
+                            className="w-10 h-10 bg-[#053149]/90 border border-white/50 hover:bg-[#053149] rounded-full flex items-center justify-center text-white transition-colors"
+                          >
+                            {social.icon}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
           </div>
 
           {/* Right Section - Bento Grid */}
@@ -100,3 +109,4 @@ const AboutUsGrid = () => {
 };
 
 export default AboutUsGrid;
+

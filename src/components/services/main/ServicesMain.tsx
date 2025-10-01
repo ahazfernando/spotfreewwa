@@ -3,91 +3,104 @@
 import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 
 // Define the structure for our services data
 type Service = {
   id: string;
   title: string;
   description: string;
-  packages: {
-    title: string;
-    name: string;
-    price: string;
-  }[];
+  services: string[]; // Changed from 'packages' to a list of services
 };
 
-// Store all service data in a single object for easy access
+// Store all new service data in a single object
 const servicesData: Record<string, Service> = {
-  "garden-maintenance": {
-    id: "garden-maintenance",
-    title: "Garden Maintenance",
+  "commercial-cleaning": {
+    id: "commercial-cleaning",
+    title: "Commercial Cleaning",
     description:
-      "Our team offers complete garden maintenance services to ensure your outdoor areas remain healthy and attractive. From one-off clean-ups to ongoing care, we handle it all.",
-    packages: [
-      { title: "Package 1", name: "Single Session", price: "$150" },
-      { title: "Package 2", name: "Daily Rate", price: "$200" },
+      "Tailored cleaning solutions for businesses to maintain a professional and hygienic environment.",
+    services: [
+      "Office cleaning",
+      "Retail store cleaning",
+      "Restaurant and café cleaning",
+      "School and educational facility cleaning",
     ],
   },
-  painting: {
-    id: "painting",
-    title: "Painting",
+  "industrial-cleaning": {
+    id: "industrial-cleaning",
+    title: "Industrial Cleaning",
     description:
-      "We provide expert painting services for exterior surfaces like fences and decking. Our team uses quality techniques to deliver a durable and aesthetically pleasing finish.",
-    packages: [{ title: "Package 1", name: "Daily Rate", price: "$200" }],
+      "Heavy-duty cleaning services for industrial facilities, ensuring safety and compliance.",
+    services: [
+      "Factory and warehouse cleaning",
+      "Construction site cleaning",
+      "High-pressure cleaning",
+      "Floor stripping and waxing",
+    ],
   },
-  "fence-repair": {
-    id: "fence-repair",
-    title: "Fence & Post Repairs",
+  "specialized-cleaning": {
+    id: "specialized-cleaning",
+    title: "Specialized Cleaning",
     description:
-      "A damaged fence can compromise your property's security and appearance. Our skilled team specializes in fence post repair, restoring the strength and integrity of your fencing.",
-    packages: [{ title: "Package 1", name: "Per Repair", price: "$150" }],
+      "Expert cleaning for unique environments and specific requirements.",
+    services: [
+      "Gym and fitness center cleaning",
+      "Hotel and hospitality cleaning",
+      "Event venue cleaning",
+      "Carpet steam cleaning",
+    ],
   },
-  "deck-work": {
-    id: "deck-work",
-    title: "Deck Work",
+  "residential-cleaning": {
+    id: "residential-cleaning",
+    title: "Residential Cleaning",
     description:
-      "From cleaning to staining and minor repairs, we provide the services needed to restore and maintain the life of your deck, protecting your investment and enhancing your outdoor living space.",
-    packages: [{ title: "Package 1", name: "Daily Rate", price: "$200" }],
+      "Keeping your home spotless with our reliable and thorough cleaning services.",
+    services: [
+      "Regular home cleaning",
+      "End-of-lease cleaning",
+      "Deep spring cleaning",
+      "Upholstery and mattress cleaning",
+    ],
   },
-};
-
-// Animation variants for the dynamic content
-const contentVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
 const ServicesMain = () => {
-  // State to track the currently selected service ID
+  // State to track the currently selected service ID, initialized to the first service
   const [selectedServiceId, setSelectedServiceId] = useState<string>(
-    "garden-maintenance"
+    "commercial-cleaning"
   );
 
   const selectedService = servicesData[selectedServiceId];
 
   return (
-    <section className="py-8 sm:pt-24 bg-gradient-to-b to-blue-200/70 from-grey-50">
+    <section className="py-16 sm:py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 sm:h-150">
+        <div className="text-center mb-12">
+            <h2 className="text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl">Our Cleaning Services</h2>
+            <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Select a category to see how we can help you maintain a clean and safe environment.</p>
+        </div>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* Column 1: Service Selection */}
-          <Card className="col-span-1 rounded-2xl bg-[#053149]/95 p-8 text-white">
+          <Card className="col-span-1 rounded-2xl bg-[#053149]/95 p-8 text-white shadow-xl">
             <CardContent className="p-0">
-              <ul className="space-y-6">
+              <ul className="space-y-4">
                 {Object.values(servicesData).map((service) => (
                   <li
                     key={service.id}
                     onClick={() => setSelectedServiceId(service.id)}
-                    className={`cursor-pointer sm:text-5xl text-5xl font-medium transition-colors pl-1 ${
+                    className={`cursor-pointer text-4xl sm:text-5xl font-medium transition-all duration-300 ease-in-out p-2 rounded-lg ${
                       selectedServiceId === service.id
                         ? "text-white"
-                        : "text-gray-500 hover:text-white"
+                        : "text-gray-400 hover:text-white hover:pl-4"
                     }`}
                   >
                     <div className="flex justify-between items-center">
                       <span>{service.title}</span>
                       {selectedServiceId === service.id && (
-                        <ArrowUpRight className="h-8 w-8" />
+                        <motion.div layoutId="arrow">
+                          <ArrowUpRight className="h-8 w-8" />
+                        </motion.div>
                       )}
                     </div>
                   </li>
@@ -100,36 +113,39 @@ const ServicesMain = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedServiceId}
-              className="col-span-1 grid grid-cols-1 gap-8 lg:col-span-2 lg:grid-cols-2"
-              initial="hidden"
-              animate="visible"
-            //   variants={contentVariants}
+              className="col-span-1 grid grid-cols-1 gap-8 lg:col-span-2"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
             >
               {/* Column 2: Description */}
-              <Card className="rounded-2xl bg-gray-300/50 p-4">
-                <Card className="flex h-full items-center justify-center rounded-2xl bg-black/90 p-8 align-center text-white">
+              <Card className="rounded-2xl bg-white/50 p-4 shadow-lg">
+                <Card className="flex h-full items-center justify-center rounded-xl bg-gray-800 p-8 text-white">
                   <CardContent className="p-0">
-                    <p className="text-2xl">{selectedService.description}</p>
+                    <p className="text-2xl md:text-4xl leading-relaxed">{selectedService.description}</p>
                   </CardContent>
                 </Card>
               </Card>
 
-              {/* Column 3: Packages */}
-              <div className="flex flex-col gap-8">
-                {selectedService.packages.map((pkg, index) => (
-                  <Card key={index} className="flex-1 rounded-2xl p-6 max-h-50 sm:bg-gradient-to-br to-slate-300/70 from-grey-50">
-                    <CardContent className="p-0">
-                      <p className="font-medium text-gray-500">{pkg.title}</p>
-                      <h3 className="mt-2 text-2xl font-bold text-black">
-                        {pkg.name}:
-                      </h3>
-                      <p className="mt-1 text-4xl font-bold text-black">
-                        {pkg.price}
-                      </p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+              {/* Column 3: List of Services */}
+              <Card className="rounded-2xl p-8 shadow-lg bg-white">
+                 <h3 className="text-3xl font-bold text-gray-900 mb-2">Services Included:</h3>
+                 <ul className="space-y-4">
+                    {selectedService.services.map((item, index) => (
+                        <motion.li 
+                            key={index} 
+                            className="flex items-center gap-4"
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.3, delay: index * 0.1 }}
+                        >
+                            <Check className="w-6 h-6 text-blue-500 flex-shrink-0" />
+                            <span className="text-lg text-gray-700">{item}</span>
+                        </motion.li>
+                    ))}
+                 </ul>
+              </Card>
             </motion.div>
           </AnimatePresence>
         </div>

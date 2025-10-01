@@ -48,11 +48,9 @@ const ContactForm = () => {
     },
   });
 
-  // This function is called when the user submits a valid form
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setFormStatus("sending");
     try {
-      // It sends the form data to our back-end API route
       const response = await fetch('/api/send-email', {
         method: 'POST',
         headers: {
@@ -81,12 +79,12 @@ const ContactForm = () => {
           <div className="bg-gradient-to-br from-[#053149] to-[#1c5973] p-8 text-white md:p-12">
             <h2 className="pb-20 text-4xl font-bold sm:pb-100 sm:text-5xl">Talk to us.</h2>
             <ul className="mt-8 space-y-4">
-              <li className="flex items-center"><Phone className="mr-3 h-5 w-5" /><a href="tel:+61400951238" className="hover:underline">+61 400 951 238</a></li>
-              <li className="flex items-center"><Mail className="mr-3 h-5 w-5" /><a href="mailto:christiansomerville1999@gmail.com" className="hover:underline">christiansomerville1999@gmail.com</a></li>
+              <li className="flex items-center"><Phone className="mr-3 h-5 w-5" /><a href="tel:0404530907" className="hover:underline">0404 530 907</a></li>
+              <li className="flex items-center"><Mail className="mr-3 h-5 w-5" /><a href="mailto:Spotfreeps@gmail.com" className="hover:underline">Spotfreeps@gmail.com</a></li>
             </ul>
             <div className="mt-12">
               <h3 className="text-xl font-semibold">Business Hours</h3>
-              <p className="mt-2 flex items-center"><Clock className="mr-3 h-5 w-5" />Monday - Friday : 8:30AM – 3:00PM</p>
+              <p className="mt-2 flex items-center"><Clock className="mr-3 h-5 w-5" />Available 24/7 for a Fast Response</p>
             </div>
           </div>
 
@@ -97,7 +95,13 @@ const ContactForm = () => {
               <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-6">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <FormField control={form.control} name="name" render={({ field }) => (<FormItem><FormLabel>Enter Name</FormLabel><FormControl><Input placeholder="Name" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                  <FormField control={form.control} name="service" render={({ field }) => (<FormItem><FormLabel>Service Required</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a Service" /></SelectTrigger></FormControl><SelectContent><SelectItem value="Garden Maintenance">Garden Maintenance</SelectItem><SelectItem value="Painting">Painting</SelectItem><SelectItem value="Fence & Post Repairs">Fence & Post Repairs</SelectItem><SelectItem value="Deck Work">Deck Work</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
+                  <FormField control={form.control} name="service" render={({ field }) => (<FormItem><FormLabel>Service Required</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a Service" /></SelectTrigger></FormControl><SelectContent>
+                    <SelectItem value="Commercial Cleaning">Commercial Cleaning </SelectItem>
+                    <SelectItem value="Industrial Cleaning">Industrial Cleaning </SelectItem>
+                    <SelectItem value="Specialized Cleaning">Specialized Cleaning </SelectItem>
+                    <SelectItem value="Residential Cleaning">Residential Cleaning </SelectItem>
+                    <SelectItem value="Other Inquiry">Other Inquiry</SelectItem>
+                  </SelectContent></Select><FormMessage /></FormItem>)} />
                 </div>
                 <FormField control={form.control} name="email" render={({ field }) => (<FormItem><FormLabel>Enter Email Address</FormLabel><FormControl><Input placeholder="Email" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="phone" render={({ field }) => (<FormItem><FormLabel>Enter Number</FormLabel><FormControl><Input placeholder="Phone Number" {...field} /></FormControl><FormMessage /></FormItem>)} />
