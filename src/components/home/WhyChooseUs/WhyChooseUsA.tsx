@@ -67,12 +67,6 @@ const WhyChooseUsA = () => {
               <p className="text-lg text-gray-700 leading-relaxed">
                 Our trusted, highly trained team uses advanced, eco-friendly methods to deliver tailored, high-quality cleaning solutions that meet the highest safety standards.
               </p>
-
-              {/* CTA Button */}
-              <Button className="rounded-full px-8 py-6 text-lg bg-[#053149]/90 border border-white/50 hover:bg-[#053149]">
-                Explore now
-                <ArrowRight className="h-4 w-4" />
-              </Button>
             </div>
 
             {/* Right Section - 2x2 Feature Cards */}

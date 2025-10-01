@@ -17,7 +17,7 @@ const HeroLayoutC = () => {
   ];
 
   return (
-    <section className="w-full bg-gradient-to-b to-amber-50/90 from-white text-gray-800 py-16 md:py-24 lg:py-16">
+    <section className="w-full bg-gradient-to-b to-amber-50/90 from-white text-gray-800 pt-8 md:py-24 lg:py-16">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
           
@@ -42,7 +42,7 @@ const HeroLayoutC = () => {
             <div className="pt-4">
               <Button asChild size="lg" className="bg-yellow-400 text-black tracking-wider text-lg rounded-full px-8 py-6 hover:bg-yellow-500">
                 {/* Updated link to point to a contact or quote page */}
-                <Link href="/contact-us">Our Services</Link>
+                <Link href="/services">Our Services</Link>
               </Button>
             </div>
           </div>
