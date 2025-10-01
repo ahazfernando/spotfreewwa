@@ -16,7 +16,7 @@ function generateEmailHTML({ name, email, phone, service, inquiry }: {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #eee; padding: 20px;">
       <h1 style="color: #053149; border-bottom: 2px solid #85d5de; padding-bottom: 10px;">
-        New Inquiry for Critter Maintenance
+        New Inquiry for Spotfree Maintenance
       </h1>
       <p style="font-size: 16px; color: #333;">
         You have received a new message from your website's contact form.

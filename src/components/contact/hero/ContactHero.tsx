@@ -1,41 +1,57 @@
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { Check } from "lucide-react";
 
-const Hero = () => {
+// The placeholder for company logos remains the same.
+const CompanyLogo = ({ name }: { name: string }) => (
+  <div className="text-gray-400 font-semibold text-lg">{name}</div>
+);
+
+const HeroLayoutC = () => {
+  // Features updated to reflect Spotfree's strengths from the business profile
+  const features = [
+    "Highly trained and experienced staff",
+    "Customised solutions for every client",
+    "Commitment to Australian safety & quality standards",
+  ];
+
   return (
-    <section className="relative w-full py-40 md:py-32 lg:py-60">
-      <Image
-        src="/woodfence.jpg"
-        alt="Well-maintained garden background"
-        fill
-        priority
-        className="object-cover"
-      />
-
-      {/* dark overlay */}
-      <div className="absolute inset-0 bg-black/50" />
-
-      <div className="relative z-10 container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center space-y-4 text-center">
-          <div className="space-y-2">
-            <h1 className="text-5xl font-semibold tracking-tighter text-white sm:text-5xl md:text-5xl lg:text-7xl/none">
-              Contact Our Team for a Quote
-            </h1>
-            <p className="mx-auto max-w-[700px] text-gray-200 md:text-xl">
-              We are ready to discuss your project needs. For your convenience, we can provide quotes based on photos you send us or through an in-person visit.
-            </p>
+    <section className="w-full bg-white text-gray-800 py-16 md:py-24 lg:py-16">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
+          
+          {/* --- Left Column: Text Content --- */}
+          <div className="flex flex-col space-y-6 md:space-y-8">
+            <div className="mb-1">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
+                Connect With Us
+              </h1>
+            </div>
+            <p className="mt-4 text-xl text-gray-500 text-left">
+              We are ready to assist you with all your cleaning needs.  Reach out today for a consultation or a quote.
+              </p>
           </div>
-          <div className="mt-6">
-            <Button asChild className="rounded-full px-8 py-6 text-lg bg-[#053149]/80">
-              <Link href="/services">Submit an Inquiry</Link>
-            </Button>
+
+          {/* --- Right Column: Image --- */}
+          <div className="relative w-full h-[400px] md:h-[500px] lg:h-[700px]">
+            <div className="w-full h-full overflow-hidden rounded-2xl rounded-l-[150px] shadow-2xl">
+              <Image
+                // Changed to a more relevant placeholder image source
+                src="/hero.jpg" 
+                // Updated alt text to be more descriptive of Spotfree's services
+                alt="A spotless modern office space cleaned by Spotfree Property Management"
+                layout="fill"
+                objectFit="cover"
+                className="transform transition-transform duration-500 hover:scale-105 rounded-2xl"
+              />
+            </div>
           </div>
+
         </div>
       </div>
     </section>
   );
 };
 
-export default Hero;
-
+export default HeroLayoutC;

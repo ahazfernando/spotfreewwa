@@ -38,13 +38,13 @@ const ServicesLayoutB = () => {
   const [activeService, setActiveService] = useState(services[0]);
 
   return (
-    <section className="w-full bg-white py-24 sm:py-32">
+    <section className="w-full bg-gradient-to-b to-blue-50/90 from-white py-24 sm:py-32">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div className="flex items-center justify-between">
             {/* Left side: heading + paragraph */}
             <div className="max-w-2xl">
-              <h2 className="text-3xl font-bold tracking-tight text-[#053149] sm:text-5xl">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#053149] sm:text-5xl">
                 Our Work & Services
               </h2>
               <p className="mt-4 text-lg text-gray-500">
@@ -57,8 +57,7 @@ const ServicesLayoutB = () => {
               <Link href="/services">
                 <Button 
                   size="lg"
-                  className="bg-[#053149] hover:bg-[#0a4d6e] text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
-                >
+                  className="rounded-full px-8 py-6 text-lg bg-[#053149]/90 border border-white/50 hover:bg-[#053149]">
                   View All Services
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
@@ -74,7 +73,7 @@ const ServicesLayoutB = () => {
             {services.map((service) => (
               <div
                 key={service.title}
-                className="group flex cursor-pointer items-start gap-6 my-1.5 rounded-lg border border-gray-200 p-6 transition-colors hover:bg-white"
+                className="group flex cursor-pointer items-start gap-6 my-1.5 rounded-lg border bg-slate-100 border-gray-200 p-6 transition-colors hover:bg-white"
                 onMouseEnter={() => setActiveService(service)}
               >
                 {service.icon}

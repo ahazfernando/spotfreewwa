@@ -36,9 +36,12 @@ const CompaniesScroll = () => {
 
       <section className="bg-white py-8 sm:py-12">
         <div className="w-full max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-center mb-8">
-            Our Clients
-          </p>
+          <div className="flex items-center gap-2 justify-center mb-10">
+              <div className="w-2 h-2 bg-[#053149] rounded-full"></div>
+              <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">
+                Our Clients
+              </span>
+            </div>
 
           <div className="group relative w-full [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
             <div className="flex w-max items-center animate-scroll">

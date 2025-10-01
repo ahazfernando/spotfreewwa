@@ -7,7 +7,10 @@ import React from 'react'
 import WhyChooseUs from '@/components/home/WhyChooseUs/WhyChooseUs';
 import WhyChooseUsLayoutA from '@/components/home/WhyChooseUs/WCUA';
 import WhyChooseUsLayoutB from '@/components/home/WhyChooseUs/WCUB';
+import AboutUsGrid from '@/components/home/about/AboutUsGrid';
 import CompaniesScroll from '@/components/home/companies/CompaniesScroll';
+import WhyChooseUsA from '@/components/home/WhyChooseUs/WhyChooseUsA';
+import { Separator } from "@/components/ui/separator"
 
 export const metadata: Metadata = {
   title: 'Spotfree Property Management | Professional Cleaning Services in Melbourne',
@@ -100,11 +103,12 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <HeroLayoutC />
-      <AboutUsLayoutA/>
+      <AboutUsGrid/>
       <CompaniesScroll/>
-      {/* <TrustBar/> */}
       <ServicesLayoutB/>
-      <WhyChooseUs/>
+      <div className="bg-gradient-to-b from-blue-50/90 to-white py-16 sm:py-24 w-full">
+        <WhyChooseUsA />
+      </div>
     </main>
   )
 }

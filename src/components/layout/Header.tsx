@@ -29,7 +29,7 @@ const Header: React.FC = () => {
         <div className="flex">
           <Link href="/" className="flex items-center">
             <img
-              src="/logo.png"
+              src="/spotfreelogotranparent(d1).png"
               alt="Critter Maintenance Logo"
               className="h-22 w-auto"
             />
@@ -74,7 +74,7 @@ const Header: React.FC = () => {
                   <SheetTitle>Mobile Menu</SheetTitle>
                 </VisuallyHidden>
                 <div className="flex h-10 flex-col pt-10">
-                  <div className="grid flex-1 gap-4 py-6">
+                  <div className="grid flex-1 gap-12 py-6">
                     {navLinks.map((link) => (
                       <Link
                         key={link.label}
