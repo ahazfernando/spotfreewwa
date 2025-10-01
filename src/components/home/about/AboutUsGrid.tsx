@@ -45,7 +45,7 @@ const AboutUsGrid = () => {
             </div>
 
             {/* Social Media */}
-            <div className="bg-white py-8 flex justify-left">
+            <div className="bg-transparent py-8 flex justify-center lg:justify-left">
                     <div className="flex sm:items-center gap-4">
                       <span className="text-md text-gray-500">Follow us on</span>
                       <div className="flex gap-3">
