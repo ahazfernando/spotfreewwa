@@ -1,9 +1,8 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
 import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
-import AboutUs from "./AboutUs";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const AboutUsGrid = () => {
   const socialLinks = [
@@ -41,13 +40,13 @@ const AboutUsGrid = () => {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
               <Button className="rounded-full px-8 py-6 text-lg bg-[#053149]/90 border border-white/50 hover:bg-[#053149]">
-                Get in touch
+                 <Link href="/contact">Get in touch</Link>
               </Button>
             </div>
 
             {/* Social Media */}
             <div className="bg-white py-8 flex justify-left">
-                    <div className="flex items-center gap-4">
+                    <div className="flex sm:items-center gap-4">
                       <span className="text-md text-gray-500">Follow us on</span>
                       <div className="flex gap-3">
                         {socialLinks.map((social) => (

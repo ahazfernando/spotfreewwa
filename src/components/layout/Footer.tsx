@@ -11,15 +11,15 @@ const socialLinks = [
 
 const Footer = () => {
   return (
-    <footer className="text-[#053149]pt-4">
+    <footer className="text-[#053149]">
       <div className="container mx-auto px-4 py-3 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {/* Company Info & Logo */}
           <div className="md:col-span-2 lg:col-span-1">
             <Link href="/" className="mb-4 inline-block">
               <Image
-                src="/logo.png"
-                alt="Critter Maintenance Logo"
+                src="/spotfreelogotranparent(d1).png"
+                alt="SpotFree Logo"
                 width={150}
                 height={50}
                 className="h-auto w-32"
@@ -30,8 +30,9 @@ const Footer = () => {
             </p>
           </div>
 
+          
           {/* Quick Links */}
-          <div className="mt-5">
+          <div className="mt-10 ml-20">
             <h3 className="text-lg font-semibold">Quick Links</h3>
             <ul className="mt-4 space-y-2">
               <li><Link href="/" className="text-gray-400 hover:text-white">Home</Link></li>
@@ -40,22 +41,11 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
-           <div className="mt-5">
-            <h3 className="text-lg font-semibold">Our Services</h3>
-            <ul className="mt-4 space-y-2">
-              <li><Link href="/services/garden-maintenance" className="text-gray-400 hover:text-white">Garden Maintenance</Link></li>
-              <li><Link href="/services/painting" className="text-gray-400 hover:text-white">Painting</Link></li>
-              <li><Link href="/services/fence-repairs" className="text-gray-400 hover:text-white">Fence & Post Repairs</Link></li>
-              <li><Link href="/services/deck-work" className="text-gray-400 hover:text-white">Deck Work</Link></li>
-            </ul>
-          </div>
-
           {/* Contact Info */}
-           <div className="mt-5">
+           <div className="mt-10 justify-end">
             <h3 className="text-lg font-semibold">Contact Us</h3>
             <ul className="mt-4 space-y-3">
-              <li className="flex items-start">
+              <li className="flex">
                 <Phone className="mr-3 h-5 w-5 flex-shrink-0" />
                 <a href="tel:0404 530 907" className="text-gray-400 hover:text-white">0400 951 238</a>
               </li>

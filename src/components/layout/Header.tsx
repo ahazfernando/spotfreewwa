@@ -56,7 +56,7 @@ const Header: React.FC = () => {
           {/* Desktop CTA Button */}
           <div className="hidden md:block">
             <Button asChild className="rounded-full px-8 py-6 text-lg bg-[#053149]/90 border border-white/50 hover:bg-[#053149]">
-              <Link href="/quote">Get a Quote</Link>
+              <a href="tel:0400951238">Call Us</a>
             </Button>
           </div>
 

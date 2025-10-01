@@ -14,7 +14,7 @@ const CTA = () => {
                 playsInline
                 className="absolute inset-0 w-full h-full object-cover"
               >
-                <source src="/video.mp4" type="video/mp4" />
+                <source src="/van.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
           <div className="absolute inset-0 bg-black/50" />
@@ -32,7 +32,7 @@ const CTA = () => {
                 asChild
                 className="rounded-full bg-white px-6 py-5 text-base text-black hover:bg-gray-200"
               >
-                <Link href="/quote">Get a Quote</Link>
+                <Link href="/contact">Get a Quote</Link>
               </Button>
               <Button
                 asChild

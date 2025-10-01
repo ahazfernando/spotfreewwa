@@ -80,7 +80,7 @@ const ContactForm = () => {
             <h2 className="pb-20 text-4xl font-bold sm:pb-100 sm:text-5xl">Talk to us.</h2>
             <ul className="mt-8 space-y-4">
               <li className="flex items-center"><Phone className="mr-3 h-5 w-5" /><a href="tel:0404530907" className="hover:underline">0404 530 907</a></li>
-              <li className="flex items-center"><Mail className="mr-3 h-5 w-5" /><a href="mailto:Spotfreeps@gmail.com" className="hover:underline">Spotfreeps@gmail.com</a></li>
+              <li className="flex items-center"><Mail className="mr-3 h-5 w-5" /><a href="mailto:spotfreeps@gmail.com" className="hover:underline">spotfreeps@gmail.com</a></li>
             </ul>
             <div className="mt-12">
               <h3 className="text-xl font-semibold">Business Hours</h3>
