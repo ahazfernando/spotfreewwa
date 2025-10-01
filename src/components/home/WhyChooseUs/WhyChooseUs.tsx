@@ -39,20 +39,20 @@ const reasons = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="px-4 py-16 sm:py-24">
-      <div className="container relative mx-auto max-w-6xl overflow-hidden rounded-2xl p-4 py-12 shadow-2xl sm:px-6 lg:px-8">
-        {/* Background Image and Overlay */}
-        <Image
-          src="/vacume.jpg"
-          alt="Beautiful garden background"
-          fill
-          sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-black/70"></div>
+    <section className="relative overflow-hidden py-16 sm:py-24 rounded-[24px] mb-4">
+      {/* Background Image and Overlay */}
+      <Image
+        src="/vacume.jpg"
+        alt="Beautiful garden background"
+        fill
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-black/70"></div>
 
-        {/* Content */}
-        <div className="relative z-10">
+      {/* Content */}
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto max-w-7xl">
           <h2 className="mb-12 text-center text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Why Choose SpotFree Property Management?
           </h2>
