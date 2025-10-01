@@ -1,15 +1,16 @@
 import React from "react";
-import Image from "next";
+import Image from "next/image";
+
 const CompaniesScroll = () => {
   const logos = [
-    { id: 1, src: "/companies/aldi.png", alt: "Company A" },
-    { id: 2, src: "/companies/anytimefitness.webp", alt: "Company B" },
-    { id: 3, src: "/companies/Bombardier.png", alt: "Company C" },
-    { id: 4, src: "/companies/Honda.svg", alt: "Company D" },
-    { id: 5, src: "/companies/IGA", alt: "Company E" },
-    { id: 6, src: "/companies/JBHIFI-1.jpg", alt: "Company F" },
-    { id: 7, src: "/companies/koollkidz.png", alt: "Company G" },
-    { id: 8, src: "/companies/Spotlight.png", alt: "Company H" },
+    { id: 1, src: "/companies/aldi.png", alt: "ALDI" },
+    { id: 2, src: "/companies/anytimefitness.webp", alt: "Anytime Fitness" },
+    { id: 3, src: "/companies/bombardier.png", alt: "Bombardier" },
+    { id: 4, src: "/companies/Honda.svg", alt: "Honda" },
+    { id: 5, src: "/companies/IGA.png", alt: "IGA" },
+    { id: 6, src: "/companies/JBHIFI-1.jpg", alt: "JB Hi-Fi" },
+    { id: 7, src: "/companies/koollkidz.png", alt: "Kool Kidz" },
+    { id: 8, src: "/companies/Spotlight.png", alt: "Spotlight" },
   ];
 
   return (
@@ -34,27 +35,28 @@ const CompaniesScroll = () => {
         `}
       </style>
 
-      <section className="bg-white py-8 sm:py-12">
-        <div className="w-full max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-8 sm:py-12 overflow-hidden">
+        <div className="w-full lg:max-w-[1500px] sm:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 justify-center mb-10">
-              <div className="w-2 h-2 bg-[#053149] rounded-full"></div>
-              <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">
-                Our Clients
-              </span>
-            </div>
+            <div className="w-2 h-2 bg-[#053149] rounded-full"></div>
+            <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">
+              Our Clients
+            </span>
+          </div>
 
-          <div className="group relative w-full [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
+          <div className="group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
             <div className="flex w-max items-center animate-scroll">
               {[...logos, ...logos].map((logo, index) => (
                 <div
                   key={`${logo.id}-${index}`}
-                  className="flex-shrink-0 w-48 h-30 flex items-center justify-center mx-8"
+                  className="relative flex-shrink-0 w-36 h-20 sm:w-48 sm:h-24 flex items-center justify-center mx-4 sm:mx-8"
                   aria-hidden={index >= logos.length}
                 >
-                  <img
+                  <Image
                     src={logo.src}
                     alt={logo.alt}
-                    className="max-h-30 object-contain"
+                    fill
+                    className="object-contain"
                   />
                 </div>
               ))}

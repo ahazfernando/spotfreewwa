@@ -74,7 +74,7 @@ const ServicesMain = () => {
   const selectedService = servicesData[selectedServiceId];
 
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="py-16 sm:py-24 bg-gradient-to-b from-blue-50/90 to-orange-50/90">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
             <h2 className="text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl">Our Cleaning Services</h2>

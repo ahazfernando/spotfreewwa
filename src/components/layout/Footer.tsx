@@ -32,7 +32,7 @@ const Footer = () => {
 
           
           {/* Quick Links */}
-          <div className="mt-10 ml-20">
+          <div className="mt-10 md:ml-20">
             <h3 className="text-lg font-semibold">Quick Links</h3>
             <ul className="mt-4 space-y-2">
               <li><Link href="/" className="text-gray-400 hover:text-white">Home</Link></li>
@@ -42,16 +42,16 @@ const Footer = () => {
           </div>
 
           {/* Contact Info */}
-           <div className="mt-10 justify-end">
+           <div className="mt-10 justify-end sm:my-0">
             <h3 className="text-lg font-semibold">Contact Us</h3>
             <ul className="mt-4 space-y-3">
               <li className="flex">
                 <Phone className="mr-3 h-5 w-5 flex-shrink-0" />
-                <a href="tel:0404 530 907" className="text-gray-400 hover:text-white">0400 951 238</a>
+                <a href="tel:0400951238" className="text-gray-400 hover:text-white">0400 951 238</a>
               </li>
               <li className="flex items-start">
                 <Mail className="mr-3 h-5 w-5 flex-shrink-0" />
-                <a href="mailto:spotfreeps@gmail.com" className="text-gray-400 hover:text-white">christiansomerville1999@gmail.com</a>
+                <a href="mailto:spotfreeps@gmail.com" className="text-gray-400 hover:text-white">spotfreeps@gmail.com</a>
               </li>
               <li className="flex items-start">
                 <Mailbox className="mr-3 h-5 w-5 flex-shrink-0" />
