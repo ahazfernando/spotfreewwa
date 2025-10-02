@@ -42,7 +42,7 @@ const Footer = () => {
           </div>
 
           {/* Contact Info */}
-           <div className="mt-10 justify-end sm:my-0">
+           <div className="mt-10 justify-end">
             <h3 className="text-lg font-semibold">Contact Us</h3>
             <ul className="mt-4 space-y-3">
               <li className="flex">

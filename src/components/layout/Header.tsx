@@ -73,7 +73,7 @@ const Header: React.FC = () => {
                 <VisuallyHidden>
                   <SheetTitle>Mobile Menu</SheetTitle>
                 </VisuallyHidden>
-                <div className="flex h-10 flex-col pt-10">
+                <div className="flex h-8 flex-col pt-8 items-center text-center text-lg">
                   <div className="grid flex-1 gap-12 py-6">
                     {navLinks.map((link) => (
                       <Link
@@ -86,17 +86,9 @@ const Header: React.FC = () => {
                       </Link>
                     ))}
                   </div>
-                  <div className="mt-auto p-4">
-                    <Button
-                      asChild
-                      className="w-full rounded-md bg-[#053149]"
-                    >
-                      <Link
-                        href="/quote"
-                        onClick={() => setIsSheetOpen(false)}
-                      >
-                        Get a Quote
-                      </Link>
+                  <div className="p-4">
+                    <Button asChild className="rounded-full px-8 py-6 w-[90%] text-lg bg-[#053149]/90 border border-white/50 hover:bg-[#053149]">
+                      <a href="tel:0400951238">Call Us</a>
                     </Button>
                   </div>
                 </div>
