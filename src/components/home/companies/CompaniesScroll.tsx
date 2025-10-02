@@ -36,10 +36,10 @@ const CompaniesScroll = () => {
       </style>
 
       <section className="bg-white py-8 sm:py-12 overflow-hidden">
-        <div className="w-full lg:max-w-[1500px] sm:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 justify-center mb-10">
+        <div className="w-full max-w-sm sm:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 justify-center mb-6 sm:mb-10">
             <div className="w-2 h-2 bg-[#053149] rounded-full"></div>
-            <span className="text-sm font-medium text-gray-500 uppercase tracking-wider">
+            <span className="text-xs sm:text-sm font-medium text-gray-500 uppercase tracking-wider">
               Our Clients
             </span>
           </div>
@@ -49,7 +49,7 @@ const CompaniesScroll = () => {
               {[...logos, ...logos].map((logo, index) => (
                 <div
                   key={`${logo.id}-${index}`}
-                  className="relative flex-shrink-0 w-36 h-20 sm:w-48 sm:h-24 flex items-center justify-center mx-4 sm:mx-8"
+                  className="relative flex-shrink-0 w-16 h-12 sm:w-24 sm:h-16 md:w-36 md:h-20 lg:w-48 lg:h-24 flex items-center justify-center mx-1 sm:mx-2 md:mx-4 lg:mx-8"
                   aria-hidden={index >= logos.length}
                 >
                   <Image
