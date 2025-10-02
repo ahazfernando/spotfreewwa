@@ -66,11 +66,10 @@ const AboutUsGrid = () => {
                   </div>
           </div>
 
-          {/* Right Section - Bento Grid */}
           <div className="col-span-12 lg:col-span-7 grid grid-cols-2 gap-4 h-[500px]">
             {/* Top Left - Video */}
             <div className="relative rounded-2xl overflow-hidden">
-              <video
+              {/* <video
                 autoPlay
                 loop
                 muted
@@ -79,7 +78,12 @@ const AboutUsGrid = () => {
               >
                 <source src="/video.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
-              </video>
+              </video> */}
+                            <img
+                src="/power.jpg"
+                alt="Gym cleaning services"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
             </div>
 
             {/* Top Right - Video */}

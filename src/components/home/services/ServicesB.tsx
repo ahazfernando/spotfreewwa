@@ -89,15 +89,16 @@ const ServicesLayoutB = () => {
           {/* Image Preview Pane */}
           <div className="relative h-80 w-full lg:h-[550px]">
             {services.map((service) => (
-              <Image
-                key={service.title}
-                src={service.imageUrl}
-                alt={service.title}
-                fill
-                className={`rounded-2xl object-cover shadow-lg transition-opacity duration-500 ${
-                  activeService.title === service.title ? "opacity-100" : "opacity-0"
-                }`}
-              />
+<video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="absolute inset-0 w-full h-full object-cover rounded-[24px]"
+              >
+                <source src="/video.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             ))}
           </div>
         </div>
