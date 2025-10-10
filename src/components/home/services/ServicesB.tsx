@@ -1,7 +1,7 @@
 // src/components/ServicesLayoutB.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,29 +13,42 @@ const services = [
     description: "Professional cleaning for offices, retail stores, restaurants, and schools.",
     icon: <Building2 className="h-8 w-8 text-gray-500 transition-colors group-hover:text-[#053149]" />,
     imageUrl: "/elevatorcleaning.jpg",
+    images: ["/elevatorcleaning.jpg", "/commercial.jpg"],
   },
   {
     title: "Industrial Cleaning",
     description: "Specialized services for factories, warehouses, construction sites, and high-pressure cleaning needs.",
     icon: <Factory className="h-8 w-8 text-gray-500 transition-colors group-hover:text-[#053149]" />,
     imageUrl: "/cleanfactory.jpg",
+    images: ["/cleanfactory.jpg", "/power.jpg"],
   },
   {
     title: "Specialized Cleaning",
     description: "Expert cleaning services for gyms, hotels, event venues, and carpet steam cleaning.",
     icon: <Sparkles className="h-8 w-8 text-gray-500 transition-colors group-hover:text-[#053149]" />,
     imageUrl: "/gymcleaning.jpg",
+    images: ["/gymcleaning.jpg", "/supplies.jpg"],
   },
   {
     title: "Residential Cleaning",
     description: "We handle regular home cleaning, end-of-lease, and deep spring cleaning.",
     icon: <Home className="h-8 w-8 text-gray-500 transition-colors group-hover:text-[#053149]" />,
     imageUrl: "/homecleaning.jpg",
+    images: ["/homecleaning.jpg", "/hero.jpg"],
   },
 ];
 
 const ServicesLayoutB = () => {
   const [activeService, setActiveService] = useState(services[0]);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % activeService.images.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [activeService]);
 
   return (
     <section className="w-full bg-gradient-to-b to-blue-50/90 from-white py-8 sm:py-32">
@@ -86,21 +99,20 @@ const ServicesLayoutB = () => {
             ))}
           </div>
 
-          {/* Image Preview Pane */}
-          <div className="relative h-80 w-full lg:h-[550px]">
-            {services.map((service) => (
-<video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover rounded-[24px]"
-              >
-                <source src="/video.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            ))}
-          </div>
+           {/* Image Preview Pane */}
+           <div className="relative h-80 w-full lg:h-[550px]">
+             {activeService.images.map((image, index) => (
+               <Image
+                 key={`${activeService.title}-${image}`}
+                 src={image}
+                 alt={activeService.title}
+                 fill
+                 className={`object-cover rounded-[24px] transition-opacity duration-1000 ${
+                   index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+                 }`}
+               />
+             ))}
+           </div>
         </div>
       </div>
     </section>

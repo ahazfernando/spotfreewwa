@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const CTA = () => {
   return (
-    <section className="bg-gradient-to-b to-white from-orange-50/90 py-10 sm:py-16">
+    <section className="bg-gradient-to-b to-white from-orange-50/90 py-24 sm:py-32">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-2xl shadow-lg">
           <video

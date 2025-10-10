@@ -12,9 +12,10 @@ import {
 } from "@/components/ui/sheet";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
-// Navigation links for Critter Maintenance
+// Navigation links for Spotfree Property Management
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
   { href: "/services", label: "Our Services" },
   { href: "/contact", label: "Contact Us" },
 ];

@@ -1,55 +1,94 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-// The placeholder for company logos remains the same.
-const CompanyLogo = ({ name }: { name: string }) => (
-  <div className="text-gray-400 font-semibold text-lg">{name}</div>
-);
+const scrollToServices = () => {
+  const servicesSection = document.getElementById('services-main');
+  if (servicesSection) {
+    servicesSection.scrollIntoView({ 
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+};
 
 const HeroLayoutC = () => {
-  // Features updated to reflect Spotfree's strengths from the business profile
-  const features = [
-    "Highly trained and experienced staff",
-    "Customised solutions for every client",
-    "Commitment to Australian safety & quality standards",
+  const metrics = [
+    {
+      value: "100%",
+      description: "Client satisfaction rate"
+    },
+    {
+      value: "8+",
+      description: "Years of proven experience"
+    },
+    {
+      value: "500+",
+      description: "Properties cleaned monthly"
+    }
   ];
 
   return (
     <section className="w-full bg-gradient-to-b to-orange-900/10 from-white text-gray-800 pt-8 md:py-24 lg:py-16">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
           
-          {/* --- Left Column: Text Content --- */}
-          <div className="flex flex-col space-y-6 md:space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-                Our Professional Cleaning Services
-              </h1>
+          {/* --- Left Column: Content and Metrics --- */}
+          <div className="space-y-8">
+            {/* About Us Tag */}
+            <div className="inline-flex items-center justify-center px-4 py-2 bg-white border border-gray-200 rounded-full">
+              <span className="text-sm font-medium text-gray-600 uppercase tracking-wider">
+                About Us
+              </span>
             </div>
-            <p className="mt-4 text-xl text-gray-500 text-left">
-              We offer a comprehensive range of professional cleaning services designed to meet the unique needs of our clients across various industries. Our expert team delivers consistent, high-quality results, ensuring every space is clean, safe, and welcoming.
+
+            {/* Main Heading */}
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900">
+              About our firm
+            </h1>
+
+            {/* Description */}
+            <p className="text-lg text-gray-600 leading-relaxed">
+              At Spotfree Property Services, we pride ourselves on delivering tailored cleaning solutions that empower businesses to thrive. With over 8 years of experience across various industries, our dedicated team is committed to driving excellence and maintaining pristine environments.
             </p>
-            <div className="pt-4">
-              <Button asChild size="lg" className="bg-yellow-400 text-black tracking-wider text-lg rounded-full px-8 py-6 hover:bg-yellow-500">
-                {/* Updated link to point to a contact or quote page */}
-                <Link href="/contact">Contact Us</Link>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button 
+                onClick={scrollToServices}
+                className="bg-[#053149] hover:bg-[#053149]/90 text-white px-6 py-5 rounded-full flex items-center gap-2"
+              >
+                View our Services
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+              <Button asChild variant="outline" className="border-[#053149] text-[#053149] hover:bg-[#053149]/10 px-6 py-5 rounded-full">
+                <Link href="/contact">Call us</Link>
               </Button>
             </div>
+            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-100">
+              {metrics.map((metric, index) => (
+                <div key={index} className="text-center">
+                  <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+                    {metric.value}
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    {metric.description}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-
-          {/* --- Right Column: Image --- */}
-          <div className="relative w-full h-[400px] md:h-[500px] lg:h-[700px]">
-            <div className="w-full h-full overflow-hidden rounded-2xl rounded-l-[150px] shadow-2xl">
+          <div className="relative w-full h-[500px] md:h-[600px]">
+            <div className="w-full h-full overflow-hidden rounded-2xl shadow-2xl">
               <Image
-                // Changed to a more relevant placeholder image source
                 src="/power.jpg" 
-                // Updated alt text to be more descriptive of Spotfree's services
                 alt="A spotless modern office space cleaned by Spotfree Property Management"
-                layout="fill"
-                objectFit="cover"
-                className="transform transition-transform duration-500 hover:scale-105 rounded-2xl"
+                fill
+                className="object-cover rounded-2xl"
+                priority
               />
             </div>
           </div>
